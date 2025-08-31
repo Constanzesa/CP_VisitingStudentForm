@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIT Media Lab - Cyborg Psychology Visiting Student Application</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f7f7f8;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: white;
+            color: black;
+            padding: 40px;
+            border-bottom: 2px solid #E2E8F0;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: black;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #4A5568;
+        }
+
+        .intro-section {
+            padding: 40px;
+            background: #f8fafc;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .intro-section h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2D3748;
+            margin-bottom: 20px;
+        }
+
+        .intro-section h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #4A5568;
+            margin: 20px 0 10px 0;
+        }
+
+        .intro-section p {
+            color: #4A5568;
+            margin-bottom: 15px;
+        }
+
+        .intro-section ul {
+            color: #4A5568;
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .form-container {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border-left: 4px solid #3182CE;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2D3748;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-number {
+            background: #3182CE;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #2D3748;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .required {
+            color: #E53E3E;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #E2E8F0;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.2s ease;
+            background: white;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #3182CE;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .checkbox-group, .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item, .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+
+        .checkbox-item:hover, .radio-item:hover {
+            border-color: #3182CE;
+        }
+
+        .checkbox-item input, .radio-item input {
+            width: auto;
+            margin: 0;
+        }
+
+        .upload-area {
+            border: 2px dashed #CBD5E0;
+            border-radius: 6px;
+            padding: 30px;
+            text-align: center;
+            background: white;
+            transition: border-color 0.2s ease;
+        }
+
+        .upload-area:hover {
+            border-color: #3182CE;
+        }
+
+        .submit-section {
+            text-align: center;
+            padding: 40px;
+            background: #f8fafc;
+            margin: 0 -40px -40px -40px;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .submit-btn {
+            background: #3182CE;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background: #2C5282;
+        }
+
+        .note {
+            background: #EBF8FF;
+            border: 1px solid #90CDF4;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 0.95rem;
+            color: #2B6CB0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .form-container, .intro-section {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>MIT Media Lab - Cyborg Psychology</h1>
+            <p>Visiting Student and Research Assistant Application Form</p>
+        </div>
+
+        <!-- Lab Introduction Section -->
+        <div class="intro-section">
+            <h2>About the Cyborg Psychology Research Group</h2>
+            <p><strong>Pioneering the Future of Human-AI Integration</strong></p>
+            
+            <p>The Cyborg Psychology Research Group is a new laboratory at the <a href="https://www.media.mit.edu" target="_blank">MIT Media Lab</a> that stands at the forefront of understanding and shaping the next evolution of human-machine collaboration. Our interdisciplinary team explores the profound question: How do we ensure that as we become cyborgs, we become more rather than less human?</p>
+
+            <h3>Our Mission</h3>
+            <p>We investigate the cognitive, behavioral, and societal dimensions of human-AI interaction through rigorous scientific inquiry, bold creative exploration, and ethical technological development. Our research spans multiple domains - from clinical psychology and neuroscience to engineering and speculative design - unified by a commitment to human flourishing in an age of artificial intelligence.</p>
+
+            <h3>Current Featured Project: Future You</h3>
+            <p>We are actively continuing development of the <a href="https://www.media.mit.edu/projects/future-you/overview/" target="_blank">Future You project</a> - an innovative digital twin system that enables users to have conversations with AI-generated versions of their future selves. The system combines large language models with personalized biographical data to create meaningful self-reflection experiences.</p>
+            
+            <p>Future You harnesses research on "future self-continuity" to help users make better decisions today by strengthening their connection to their future potential. The system has demonstrated significant impact in reducing anxiety and increasing motivation, with global reach across 190 countries and over 60,000 users. Our randomized controlled trial with 188 participants has shown the system's potential to alleviate anxiety and strengthen future self-connection.</p>
+
+            <h3>Research Philosophy</h3>
+            <p>Our work demands researchers who can navigate complexity, embrace uncertainty, and maintain optimism about technology's potential while remaining critical of its risks. We believe in rapid prototyping, iterative learning, and the power of imagination coupled with rigorous empirical investigation.</p>
+
+            <h3>What Makes Us Unique</h3>
+            <ul>
+                <li><strong>Three-Pillar Approach:</strong> We invent personalized AI systems, investigate emerging human-AI phenomena, and inspire critically optimistic futures through creative collaboration</li>
+                <li><strong>Mind-Machine Integration Focus:</strong> We explore mind shaped by machine, mind made in machine, and minds merged with machine</li>
+                <li><strong>Human Flourishing Priority:</strong> Technology advancement grounded in cultivating human wisdom, wonder, and wellbeing</li>
+                <li><strong>Interdisciplinary Excellence:</strong> Drawing from HCI, psychology, cognitive science, and behavioral economics with seven distinct research tracks</li>
+                <li><strong>Critical Optimism:</strong> We envision radically pluralistic cyborg cultures that offer alternatives to both dystopian and utopian extremes</li>
+                <li><strong>Global Impact:</strong> Award-winning prototypes deployed at scale, premier venue publications, and policy recommendations shaping AI governance</li>
+                <li><strong>Cultural Diversity:</strong> We honor different cultural values and ways of knowing in technological futures</li>
+            </ul>
+
+            <h3>For Visiting Students</h3>
+            <p>We regularly host visiting students who bring fresh perspectives, demonstrate fearless learning ability, and share our commitment to ethical technological advancement. Visiting students become integral members of our research community, contributing to cutting-edge projects while advancing their own scholarly development.</p>
+            
+            <h3>Visiting Student Requirements</h3>
+            <ul>
+                <li><strong>Duration:</strong> We prefer visiting students who can stay for at least six months, with nine to twelve months being ideal for meaningful research contributions</li>
+                <li><strong>Project Assignment:</strong> All visitors must be assigned to an existing project with a designated student collaborator or mentor before approval</li>
+                <li><strong>Funding:</strong> We do not provide funding for visiting students. Visitors must secure financial support from their home university or external grants</li>
+                <li><strong>Visa Requirements:</strong> International students requiring a J-1 visa must demonstrate that 51% of their funding comes from non-personal sources (institutional or grant funding)</li>
+            </ul>
+
+            <h3>Requirements for All Candidates</h3>
+            <p><strong>Essential Qualities:</strong></p>
+            <ul>
+                <li>Original thinker who prototypes with both imagination and impact in mind</li>
+                <li>Deep commitment to human flourishing, not just technological advancement</li>
+                <li>Ability to prototype quickly and iterate based on feedback</li>
+                <li>Excellence in presenting work through talks and demos</li>
+                <li>Fearless in moving fast and learning new domains (learning to learn)</li>
+                <li>Strong capacity for self-directed learning and adaptation</li>
+                <li>Ethical and philosophical mindset about technology's impact</li>
+                <li>Genuine curiosity about cyborgs and human-AI futures</li>
+                <li>Collaborative team player who elevates others</li>
+                <li><strong>Absolutely NO toxic behavior</strong> - we maintain a supportive, collaborative, constructive, and inclusive environment</li>
+            </ul>
+        </div>
+
+        <form class="form-container" id="cyborgForm" method="POST" action="https://script.google.com/macros/s/AKfycbyoObXBjRzm4KyWn_FarLWwIWweZRfxMKS_jImRdhTn4RLlxCYdSLcbO1Rt-SOJdBHk/exec">
+            <!-- Section I: Applicant Information -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-number">I</span>
+                    Applicant Information
+                </h2>
+                
+                <div class="form-group">
+                    <label for="fullName">Full Name <span class="required">*</span></label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="institution">Current Institution <span class="required">*</span></label>
+                        <input type="text" id="institution" name="institution" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="academicStatus">Current Academic Status <span class="required">*</span></label>
+                        <select id="academicStatus" name="academicStatus" required>
+                            <option value="">Select Status</option>
+                            <option value="undergraduate">Undergraduate Student</option>
+                            <option value="masters">Master's Student</option>
+                            <option value="phd">PhD Student</option>
+                            <option value="postdoc">Postdoctoral Researcher</option>
+                            <option value="faculty">Faculty Member</option>
+                            <option value="industry">Industry Professional</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="startDate">Expected Start Date <span class="required">*</span></label>
+                        <input type="date" id="startDate" name="startDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="endDate">Expected End Date <span class="required">*</span></label>
+                        <input type="date" id="endDate" name="endDate" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="duration">Duration of Visit <span class="required">*</span></label>
+                    <div class="note">
+                        <strong>Note:</strong> We prefer visitors who can stay for at least 6 months, with 9-12 months being ideal for meaningful research contributions.
+                    </div>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="duration" value="3-5months" required>
+                            <span>3-5 months</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="duration" value="6months" required>
+                            <span>6 months (minimum preferred)</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="duration" value="9months" required>
+                            <span>9 months (ideal)</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="duration" value="12months" required>
+                            <span>12 months (ideal)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section II: Academic Background -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-number">II</span>
+                    Academic Background
+                </h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="university">University <span class="required">*</span></label>
+                        <input type="text" id="university" name="university" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fieldOfStudy">Major/Field of Study <span class="required">*</span></label>
+                        <input type="text" id="fieldOfStudy" name="fieldOfStudy" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section III: Research Proposal -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-number">III</span>
+                    Research Proposal
+                </h2>
+
+                <div class="form-group">
+                    <label for="statementOfPurpose">Statement of Purpose <span class="required">*</span></label>
+                    <textarea id="statementOfPurpose" name="statementOfPurpose" placeholder="Describe your research goals, objectives, and motivation for joining our lab (500-750 words)" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="futureYouIdea">Innovative Concept Proposal for the Future You Project <span class="required">*</span></label>
+                    <textarea id="futureYouIdea" name="futureYouIdea" placeholder="Share your innovative ideas for enhancing or extending the Future You digital twin system. How would you contribute to improving self-reflection and personal growth through human-AI interaction?" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="deliverablesTimeline">Expected Deliverables & Project Timeline <span class="required">*</span></label>
+                    <textarea id="deliverablesTimeline" name="deliverablesTimeline" placeholder="What concrete outputs do you expect to produce and when? (e.g., undergraduate thesis, master thesis, research paper, prototype enhancement, user study, dataset, exhibition) Include key milestones and timeline." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="primaryTrack">Primary Research Track <span class="required">*</span></label>
+                    <select id="primaryTrack" name="primaryTrack" required>
+                        <option value="">Select Primary Track</option>
+                        <option value="cyborg-scientist">Cyborg Scientist - Human-AI Interaction Research</option>
+                        <option value="cyborg-psychologist">Cyborg Psychologist - Clinical & Behavioral Research</option>
+                        <option value="cyborg-engineer">Cyborg Engineer - Technical System Development</option>
+                        <option value="cyborg-interface">Cyborg Interface Designer - Interaction Design</option>
+                        <option value="cyborg-anthropologist">Cyborg Anthropologist - Social & Cultural Analysis</option>
+                        <option value="cyborg-artist">Cyborg Artist - Creative & Speculative Work</option>
+                        <option value="organic-cyborg">Organic Cyborg - Bio-computational Systems</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section IV: Qualifications & Experience -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-number">IV</span>
+                    Qualifications & Experience
+                </h2>
+
+                <div class="form-group">
+                    <label for="researchExperience">Relevant Research Experience <span class="required">*</span></label>
+                    <textarea id="researchExperience" name="researchExperience" placeholder="Describe your relevant research background and experience" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="publications">Publications/Presentations</label>
+                    <textarea id="publications" name="publications" placeholder="List your publications, presentations, and other scholarly work (use standard citation format)"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="technicalSkills">Technical Skills & Competencies <span class="required">*</span></label>
+                    <textarea id="technicalSkills" name="technicalSkills" placeholder="List programming languages, software, hardware, research methodologies, and specialized tools" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Research Methodologies Experience</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="methodologies" value="quantitative">
+                            <span>Quantitative Analysis & Statistics</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="methodologies" value="qualitative">
+                            <span>Qualitative Research Methods</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="methodologies" value="experimental">
+                            <span>Experimental Design & RCTs</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="methodologies" value="hci">
+                            <span>HCI Research & User Studies</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="methodologies" value="ethnography">
+                            <span>Ethnographic Studies</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="methodologies" value="neuroimaging">
+                            <span>Neuroimaging/Psychophysiology</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="methodologies" value="ai-ml">
+                            <span>AI/ML Model Development</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="methodologies" value="bioengineering">
+                            <span>Bioengineering/Wet Lab</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="languages">Language Proficiencies</label>
+                    <input type="text" id="languages" name="languages" placeholder="e.g., English (native), Spanish (fluent), Mandarin (conversational)">
+                </div>
+            </div>
+
+            <!-- Section V: Funding -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-number">V</span>
+                    Funding
+                </h2>
+
+                <div class="note">
+                    <strong>Funding Policy:</strong> We do not provide funding for visiting students. All visitors must secure financial support from their home university or external grants. International students requiring a J-1 visa must demonstrate that 51% of their funding comes from non-personal sources (institutional or grant funding).
+                </div>
+
+                <div class="form-group">
+                    <label for="fundingStatus">Funding Status <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="fundingStatus" value="secured" required>
+                            <span>Funding secured</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="fundingStatus" value="not-secured" required>
+                            <span>No funding secured</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="fundingDetails">Funding Details <span class="required">*</span></label>
+                    <textarea id="fundingDetails" name="fundingDetails" placeholder="Provide details about your funding source, amount, duration of support, and percentage breakdown if applicable (especially important for J-1 visa applicants)" required></textarea>
+                </div>
+            </div>
+
+            <!-- Section VI: Administrative Requirements -->
